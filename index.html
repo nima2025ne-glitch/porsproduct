@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="viewport-fit=cover,width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>پرسش</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <br><br><br><br><br>
+    <div id="main" class="container">
+        <h2 id="h"> 1- چند درصد زمین را آب تشکیل داده ؟</h2>
+        <br>
+        <span><input type="checkbox"  class="single-check" onclick="s = 1"><p id="1">50%</p></span>
+        <span><input type="checkbox"  class="single-check" onclick="s = 2"><p id="2">70%</p></span>
+        <span><input type="checkbox"  class="single-check" onclick="s = 3"><br><p id="3">90%</p></span><br>
+        <button id="btn" onclick="test1(s)">ارسال</button>
+    </div>
+
+
+        <script src="script.js"></script>
+        <script>
+  const checkboxes = document.querySelectorAll(".single-check");
+
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", function() {
+      if (this.checked) {
+        checkboxes.forEach((other) => {
+          if (other !== this) {
+            other.checked = false;
+          }
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
